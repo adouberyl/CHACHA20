@@ -1,0 +1,90 @@
+#!/bin/bash
+
+export PROJECTNAME="."
+
+
+echo "the project location is : $PROJECTNAME"
+echo "removing libs"
+vdel -lib $PROJECTNAME/LIB/LIB_RTL -all
+vdel -lib $PROJECTNAME/LIB/LIB_BENCH -all
+
+echo "creating library "
+
+vlib $PROJECTNAME/LIB/LIB_RTL
+vmap LIB_RTL $PROJECTNAME/LIB/LIB_RTL
+vlib $PROJECTNAME/LIB/LIB_BENCH
+vmap LIB_BENCH $PROJECTNAME/LIB/LIB_BENCH
+
+# compilation des fichiers sources
+echo "compile vhdl sources"
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/chacha_pck.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/chacha_pck.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/ARX.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/ARX.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/quartround.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/quartround.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/round_colonne.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/round_colonne.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/round_diagonale.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/round_diagonale.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/mux_init.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/mux_init.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/matrix_rotation.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/matrix_rotation.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/reg_state.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/reg_state.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/chacha_bloc.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/chacha_bloc.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/reg_512.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/reg_512.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/compteur_init.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/compteur_init.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/fsm.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/fsm.sv | grep Error 
+echo "vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/chacha20_top.sv" 
+ vlog -sv +acc -svinputport=net -work LIB_RTL $PROJECTNAME/SRC/RTL/chacha20_top.sv | grep Error 
+
+
+# Compilation des fichiers TB
+echo "compile vhdl test bench"
+echo "vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/ARX_tb.sv"
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/ARX_tb.sv
+echo "vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/quarterround_tb.sv"
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/quarterround_tb.sv
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/round_colonne_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/round_colonne_tb.sv
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/round_diagonale_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/round_diagonale_tb.sv
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/reg_state_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/reg_state_tb.sv | grep Error
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/reg_512_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/reg_512_tb.sv 
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/mux_init_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/mux_init_tb.sv 
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/matrix_rotation_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/matrix_rotation_tb.sv
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/chacha_bloc_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/chacha_bloc_tb.sv
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/fsm_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/fsm_tb.sv | grep Error
+echo "vlog -sv +acc -svinputport=net - L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/chacha20_top_tb.sv" 
+vlog -sv +acc -svinputport=net -L LIB_RTL -work LIB_BENCH $PROJECTNAME/SRC/BENCH/chacha20_top_tb.sv | grep Error
+
+
+
+# lancement du simulateur
+echo "compilation finished"
+echo "start simulation..."
+
+# ATTENTION un seul VSIM decommenté à la fois! (facultatif)
+#vsim -L lib_rtl lib_bench.ARX_tb
+#vsim -L lib_rtl lib_bench.quarterround_tb 
+#vsim -L lib_rtl lib_bench.round_colonne_tb 
+#vsim -L lib_rtl lib_bench.round_diagonale_tb 
+#vsim -L lib_rtl lib_bench.reg_state_tb 
+#vsim -L lib_rtl lib_bench.reg_512_tb 
+#vsim -L lib_rtl lib_bench.mux_init_tb 
+#vsim -L lib_rtl lib_bench.matrix_rotation_tb 
+#vsim -L lib_rtl lib_bench.chacha_bloc_tb
+#vsim -L lib_rtl lib_bench.FSM_tb
+vsim -L lib_rtl lib_bench.chacha20_top_tb

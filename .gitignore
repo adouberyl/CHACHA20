@@ -1,0 +1,14 @@
+# ModelSim / QuestaSim generated artefacts
+LIB/
+work/
+transcript
+*.wlf
+wlf*
+modelsim.ini
+tcl_stacktrace.txt
+vsim.dbg
+*.qdb
+*.qpg
+*.qtl
+.vscode/
+.DS_Store
